@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "VeriSanad",
+  "version": "0.15.0",
+  "version_name": "0.15.0 - complete VeriSanad identity refresh",
+  "minimum_chrome_version": "141",
+  "description": "Bilingual evidence-literacy tool with private, transparent on-device page analysis.",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/verisanad-icon-16.png",
+      "32": "assets/verisanad-icon-32.png",
+      "48": "assets/verisanad-icon-48.png",
+      "128": "assets/verisanad-icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/verisanad-icon-16.png",
+    "32": "assets/verisanad-icon-32.png",
+    "48": "assets/verisanad-icon-48.png",
+    "128": "assets/verisanad-icon-128.png"
+  }
+}

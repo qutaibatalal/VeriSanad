@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-08-15T09:05:17.694Z",
+  "pages": [
+    {
+      "label": "demo: clean-source",
+      "url": "http://127.0.0.1:64543/clean-source.html",
+      "extractionOk": true,
+      "effectiveLength": 2134,
+      "contentType": "factual_news",
+      "verdict": "LOW_LOCAL_CONCERN",
+      "score": 92,
+      "confidence": "high",
+      "risk": "low",
+      "signals": 0,
+      "contract": "ok"
+    },
+    {
+      "label": "demo: high-risk",
+      "url": "http://127.0.0.1:64543/high-risk.html",
+      "extractionOk": true,
+      "effectiveLength": 616,
+      "contentType": "factual_news",
+      "verdict": "POTENTIALLY_MISLEADING",
+      "score": 30,
+      "confidence": "medium",
+      "risk": "critical",
+      "signals": 6,
+      "contract": "ok"
+    },
+    {
+      "label": "demo: spa (JS-rendered)",
+      "url": "http://127.0.0.1:64543/spa.html",
+      "extractionOk": true,
+      "effectiveLength": 882,
+      "contentType": "factual_news",
+      "verdict": "LOW_LOCAL_CONCERN",
+      "score": 79,
+      "confidence": "medium",
+      "risk": "low",
+      "signals": 0,
+      "contract": "ok"
+    },
+    {
+      "label": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Media_literacy",
+      "extractionOk": true,
+      "effectiveLength": 37955,
+      "contentType": "encyclopedic_reference",
+      "verdict": "NON_FACTUAL_CONTENT",
+      "score": null,
+      "confidence": "high",
+      "risk": "low",
+      "signals": 0,
+      "contract": "ok"
+    },
+    {
+      "label": "ar.wikipedia.org (Arabic)",
+      "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85_%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A",
+      "extractionOk": true,
+      "effectiveLength": 159,
+      "contentType": "encyclopedic_reference",
+      "verdict": "NON_FACTUAL_CONTENT",
+      "score": null,
+      "confidence": "low",
+      "risk": "low",
+      "signals": 0,
+      "contract": "ok"
+    },
+    {
+      "label": "bbc.com/news",
+      "url": "https://www.bbc.com/news",
+      "extractionOk": true,
+      "effectiveLength": 6269,
+      "contentType": "general_information",
+      "verdict": "LOW_LOCAL_CONCERN",
+      "score": 84,
+      "confidence": "high",
+      "risk": "low",
+      "signals": 1,
+      "contract": "ok"
+    }
+  ]
+}

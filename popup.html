@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriSanad</title>
+  <link rel="icon" href="assets/verisanad-icon-32.png" type="image/png">
+  <script src="surface-mode.js"></script>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <a class="skip-link" href="#app-main" data-i18n="skip">Skip to content</a>
+  <header class="app-header">
+    <img class="brand-mark" src="assets/verisanad-icon-128.png" alt="" width="42" height="42">
+    <div class="brand-copy">
+      <h1>VeriSanad</h1>
+      <p data-i18n="tagline">See beyond the headline.</p>
+      <p class="version-label"><span data-i18n="versionLabel">Version</span> <span id="app-version">v0.15.0</span></p>
+    </div>
+    <div class="panel-heading" data-i18n="analysisWorkspace">Analysis</div>
+    <div class="header-actions">
+      <button id="btn-language" class="icon-btn language-btn" type="button" aria-label="Switch to Arabic">ع</button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings" data-i18n-aria="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.3a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+      </button>
+      <button id="btn-close-panel" class="icon-btn panel-only" type="button" aria-label="Close Side Panel" data-i18n-aria="closePanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mode-ribbon" role="note">
+    <span class="mode-dot" aria-hidden="true"></span>
+    <strong data-i18n="competitionMode">Local mode</strong>
+    <span class="mode-detail" data-i18n="offlineDisclosure">Private on-device analysis · no API</span>
+  </div>
+  <div id="status-live" class="sr-only" aria-live="polite"></div>
+
+  <main id="app-main">
+    <section id="screen-idle" class="screen active" aria-labelledby="idle-heading">
+      <div class="card page-card">
+        <div class="card-label" data-i18n="currentPage">Current page</div>
+        <h2 id="idle-heading" class="page-domain">—</h2>
+        <p id="page-title" class="page-title">—</p>
+        <div id="page-readiness" class="readiness" role="status"></div>
+      </div>
+      <button id="btn-analyze" class="btn btn-primary" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <span data-i18n="analyze">Analyze page locally</span>
+      </button>
+    </section>
+
+    <section id="screen-progress" class="screen" aria-labelledby="progress-heading">
+      <div class="card progress-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 id="progress-heading" data-i18n="preparingEvidence">Preparing local analysis…</h2>
+        <p id="extraction-preview" class="preview-box" hidden></p>
+        <ol id="progress-steps" class="progress-steps">
+          <li data-step="extract"><span class="step-state" aria-hidden="true"></span><span data-i18n="stepExtract">Read the selected page</span></li>
+          <li data-step="fixture"><span class="step-state" aria-hidden="true"></span><span data-i18n="stepFixture">Inspect source, claim, evidence, language, and context</span></li>
+          <li data-step="compare"><span class="step-state" aria-hidden="true"></span><span data-i18n="stepCompare">Apply deterministic local rules</span></li>
+          <li data-step="result"><span class="step-state" aria-hidden="true"></span><span data-i18n="stepResult">Build a transparent explanation</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="sr-only" data-i18n="result">Analysis result</h2>
+      <div id="result-body"></div>
+      <button id="btn-open-panel-result" class="btn btn-primary popup-only result-panel-action" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM14 5v14M17 9h1M17 12h1"/></svg>
+        <span data-i18n="openFullAnalysis">Open full analysis</span>
+      </button>
+      <div class="action-grid">
+        <button id="btn-copy" class="btn btn-secondary" type="button" data-i18n="copy">Copy result</button>
+        <button id="btn-again" class="btn btn-secondary" type="button" data-i18n="another">Back to current page</button>
+      </div>
+    </section>
+
+    <section id="screen-error" class="screen" aria-labelledby="error-title">
+      <div class="card error-card">
+        <div id="error-icon" class="error-icon" aria-hidden="true">!</div>
+        <h2 id="error-title" data-i18n="errorTitle">Something went wrong</h2>
+        <p id="error-message"></p>
+        <div class="error-action" id="error-action"></div>
+      </div>
+      <div class="action-grid">
+        <button id="btn-error-back" class="btn btn-secondary" type="button" data-i18n="back">Back</button>
+        <button id="btn-error-retry" class="btn btn-primary" type="button" data-i18n="retry">Try again</button>
+      </div>
+    </section>
+
+    <section id="screen-settings" class="screen" aria-labelledby="settings-heading">
+      <div class="section-heading">
+        <div><span class="card-label" data-i18n="localControls">Local controls</span><h2 id="settings-heading" data-i18n="settings">Settings</h2></div>
+        <button id="btn-settings-back" class="text-btn" type="button" data-i18n="done">Done</button>
+      </div>
+
+      <div class="card method-card">
+        <h3 data-i18n="language">Language</h3>
+        <div class="segmented" role="group" aria-label="Language" data-i18n-aria="language">
+          <button type="button" data-language="en">English</button>
+          <button type="button" data-language="ar">العربية</button>
+        </div>
+      </div>
+
+      <details class="card settings-details" open>
+        <summary>
+          <span><strong data-i18n="serverPrivacy">Local analysis &amp; privacy</strong><small data-i18n="serverPrivacyHelp">On-device checks · no API or account</small></span>
+        </summary>
+        <div class="settings-detail-content">
+          <div class="local-checks-grid" aria-label="Local checks" data-i18n-aria="localChecksTitle">
+            <div><strong data-i18n="checkSource">Source</strong><span data-i18n="checkSourceDetail">author, date, domain</span></div>
+            <div><strong data-i18n="checkClaim">Claim</strong><span data-i18n="checkClaimDetail">clarity, headline match</span></div>
+            <div><strong data-i18n="checkEvidence">Evidence</strong><span data-i18n="checkEvidenceDetail">links, quotes, attribution</span></div>
+            <div><strong data-i18n="checkLanguage">Language</strong><span data-i18n="checkLanguageDetail">pressure, certainty, framing</span></div>
+                <div><strong data-i18n="checkContext">Context</strong><span data-i18n="checkContextDetail">length, freshness, structure</span></div>
+                <div><strong data-i18n="checkMedia">Media</strong><span data-i18n="checkMediaDetail">captions, alt text, balance</span></div>
+              </div>
+          <p id="server-security-note" class="help" data-i18n="localEngineSecurity">The current page is checked inside this extension. Nothing is sent to a server.</p>
+          <div class="privacy-summary">
+            <p><strong data-i18n="readLabel">Reads:</strong> <span data-i18n="readValue">this page after your click</span></p>
+            <p><strong data-i18n="storeLabel">Keeps:</strong> <span data-i18n="storeValue">settings only</span></p>
+            <p><strong data-i18n="neverLabel">Never:</strong> <span id="never-value" data-i18n="neverValue">previous checks</span></p>
+          </div>
+        </div>
+      </details>
+
+      <details class="card settings-details">
+        <summary>
+          <span><strong data-i18n="diagnostics">Diagnostics</strong><small data-i18n="diagnosticsHelp">Troubleshooting and export</small></span>
+        </summary>
+        <div class="settings-detail-content">
+          <label class="check-row"><input type="checkbox" id="set-debug"><span data-i18n="debugLabel">Keep redacted technical events for this session</span></label>
+          <div class="action-grid compact">
+            <button id="btn-diagnostics" class="btn btn-secondary" type="button" data-i18n="runDiagnostics">Run check</button>
+            <button id="btn-export-log" class="btn btn-secondary" type="button" data-i18n="exportLog">Export report</button>
+          </div>
+          <p class="help" data-i18n="exportHelp">Downloads a redacted JSON report.</p>
+          <pre id="diagnostics-output" class="diag-box" hidden></pre>
+        </div>
+      </details>
+
+    </section>
+  </main>
+
+  <script src="offline-analyzer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

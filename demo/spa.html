@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The company announces record profits last quarter</title>
+  <meta property="og:title" content="The company announces record profits last quarter">
+  <meta property="og:site_name" content="Example Business Wire">
+  <style>
+    body { font-family: Georgia, serif; max-width: 720px; margin: 0 auto; padding: 24px; line-height: 1.6; color: #1a1a1a; }
+    header.demo-note { background: #eef4ff; border: 1px solid #c6d8f7; padding: 10px 14px; font-family: sans-serif; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="demo-note">
+    VeriSanad live demo — SPA simulation. The article body is rendered client-side shortly after load
+    (like a single-page application). Wait a moment after opening, then analyze.
+  </header>
+  <div id="app">Loading article…</div>
+  <script>
+    setTimeout(() => {
+      const app = document.getElementById('app');
+      app.innerHTML = [
+        '<article>',
+        '<h1>The company announces record profits last quarter</h1>',
+        '<p>The company announces record profits last quarter. Revenues grew steadily this year across all major markets.</p>',
+        '<p>According to the report, the strong performance came from higher international sales and lower operating costs.</p>',
+        '<p>The report cites improved logistics and a weaker local currency as the main drivers of the quarterly result.</p>',
+        '<p>Analysts said the figures were broadly in line with market expectations published earlier this year.</p>',
+        '<p>The company declined to comment on next year\'s outlook and said further details will be shared at the annual meeting.</p>',
+        '<p>This announcement comes after several quarters of stable growth and follows the completion of a major factory upgrade.</p>',
+        '<p>The full earnings report is available on the investor relations page together with the underlying tables.</p>',
+        '</article>',
+      ].join('');
+    }, 600);
+  </script>
+</body>
+</html>

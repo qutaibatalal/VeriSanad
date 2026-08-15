@@ -1,0 +1,13 @@
+{
+  "name": "verisanad-extension",
+  "version": "0.15.0",
+  "private": true,
+  "description": "VeriSanad — bilingual on-device evidence-literacy Chrome extension (MV3).",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:analyzer": "node --test \"test/offline-analyzer.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

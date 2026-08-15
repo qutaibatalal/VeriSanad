@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VeriSanad live demo pages</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 32px; line-height: 1.6; }
+    a { display: block; margin: 12px 0; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>VeriSanad live demo</h1>
+  <p>Serve this folder over HTTP so the extension can read the pages, then click the
+    VeriSanad icon and <strong>Analyze this page</strong> on each one:</p>
+  <pre>cd VeriSanad-extension-v0.15.0
+python -m http.server 8080</pre>
+  <p>Then open <code>http://localhost:8080/demo/</code>.</p>
+  <a href="clean-source.html">clean-source.html — a well-sourced news article</a>
+  <a href="high-risk.html">high-risk.html — a sensational, pressuring page</a>
+</body>
+</html>

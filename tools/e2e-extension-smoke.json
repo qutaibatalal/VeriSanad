@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-08-15T09:05:17.694Z",
+  "ok": false,
+  "manifestVersion": true,
+  "minimumChromeMet": true,
+  "version": "0.15.0",
+  "importsAnalyzer": true,
+  "analyzerExports": true,
+  "noNetworkPermissions": true,
+  "allReferencedFilesExist": true,
+  "missingFiles": []
+}
